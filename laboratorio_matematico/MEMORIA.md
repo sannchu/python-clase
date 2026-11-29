@@ -15,7 +15,7 @@ Aplicación de consola en Python dividida en dos archivos:
 - `operaciones.py`: funciones de cálculo y de historial.
 - `main.py`: menú, entrada de datos, control de errores y llamadas a `operaciones`.
 
-Ejecución: `python main.py` desde la carpeta del proyecto. Pruebas: `python -m unittest -v`.
+Ejecución: `python main.py` desde la carpeta del proyecto. Pruebas de las funciones: `python pruebas_individuales.py`.
 
 ## 2. Diseño
 
@@ -42,7 +42,7 @@ Ejecución: `python main.py` desde la carpeta del proyecto. Pruebas: `python -m 
 
 ## 4. Casos de prueba y resultados
 
-Resultados obtenidos ejecutando el programa (`python main.py`) y `python -m unittest -v` (9 pruebas, todas OK).
+Resultados obtenidos ejecutando el programa (`python main.py`); las funciones se prueban aparte con `python pruebas_individuales.py` (todas OK). Cada caso se demuestra con una captura (apartado 5.3).
 
 | Caso | Operación | Entrada | Resultado esperado | Resultado obtenido | OK |
 |---|---|---|---|---|---|
@@ -58,7 +58,7 @@ Resultados obtenidos ejecutando el programa (`python main.py`) y `python -m unit
 | 10 | Entrada numérica | `cinco` | Control de `ValueError` | `Error: debes introducir un valor numérico válido del tipo solicitado.` | ✅ |
 | 11 | Historial | sin operaciones | Historial vacío | `El historial está vacío.` | ✅ |
 | 12 | Menú | opción 9 | Opción no válida | `Opción no válida. Selecciona una opción del 1 al 7.` | ✅ |
-| 13 | Iterativo vs. recursivo | 0, 1, 5, 10 | Mismo resultado | Coinciden (`test_factoriales`) | ✅ |
+| 13 | Iterativo vs. recursivo | 7 | Mismo resultado | Coinciden (`pruebas_individuales.py`) | ✅ |
 
 ## 5. Capturas
 
@@ -72,19 +72,24 @@ Resultados obtenidos ejecutando el programa (`python main.py`) y `python -m unit
 🟩 **[PEGAR AQUÍ LA CAPTURA DEL HISTORIAL]**
 *(Haz varias operaciones —rectángulo, par/impar, ambos factoriales— y elige la opción 5.)*
 
+### 5.3 Capturas de los casos de prueba
+
+🟩 **[PEGAR AQUÍ LAS CAPTURAS DE LOS CASOS 1–12]**
+*(Una por caso o varias casos en una misma captura: área/perímetro 5 y 3, rectángulo con 0, par/impar 8 y 7, factorial iterativo 0 y 5, recursivo 5, factorial −3, texto `cinco`, historial vacío y opción 9.)*
+
 ## 6. Trabajo realizado por cada integrante
 
 | Tarea | Responsable inicial | Revisó |
 |---|---|---|
-| Área, perímetro, `es_par`, `factorial_iterativo` y sus primeras pruebas | 🟩 [Alumno 1] | 🟩 [Alumno 2] |
-| `factorial_recursivo`, historial, menú, excepciones y sus primeras pruebas | 🟩 [Alumno 2] | 🟩 [Alumno 1] |
+| Área, perímetro, `es_par`, `factorial_iterativo` y sus primeras pruebas | Paulo Gomez | Alejandro Sanz |
+| `factorial_recursivo`, historial, menú, excepciones y sus primeras pruebas | Alejandro Sanz | Paulo Gomez |
 | Intercambio de partes y revisión cruzada | 🟩 [describir] | 🟩 |
-| Integración y ejecución de los casos de prueba | 🟩 [ambos] | 🟩 |
+| Integración y ejecución de los casos de prueba | Paulo Gomez y Alejandro Sanz | Paulo Gomez y Alejandro Sanz |
 
 ### Mejora propuesta por cada integrante
 
-- 🟩 **[Alumno 1]** propone/realiza: [describir una mejora sobre el código del compañero].
-- 🟩 **[Alumno 2]** propone/realiza: [describir una mejora sobre el código del compañero].
+- 🟩 **Paulo Gomez** propone/realiza: [describir una mejora sobre el código del compañero].
+- 🟩 **Alejandro Sanz** propone/realiza: [describir una mejora sobre el código del compañero].
 
 *(Mejora ya incorporada durante la revisión: el test de integración detectó un mensaje de error inconsistente en la validación del rectángulo; se unificó el mensaje, se rechazan `nan`/`inf` y se convirtieron los comentarios de `mostrar_menu` y `main` en docstrings.)*
 

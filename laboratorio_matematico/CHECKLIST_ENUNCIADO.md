@@ -2,7 +2,7 @@
 
 Leyenda: ✅ cumple · ❌ no está / no cumple · 🟩 **lo tenéis que hacer/rellenar vosotros** (no se puede automatizar) · ➖ opcional no hecho
 
-Estado verificado ejecutando `python -m unittest -v` (9/9 OK) y una sesión real del menú.
+Estado verificado ejecutando `python pruebas_individuales.py` (OK) y una sesión real del menú.
 
 ---
 
@@ -122,7 +122,7 @@ Estado verificado ejecutando `python -m unittest -v` (9/9 OK) y una sesión real
 | Intercambio de partes | 🟩 describirlo |
 | Cada integrante revisa el código del compañero | 🟩 |
 | Cada integrante propone **al menos una mejora** | 🟩 |
-| Participar en la integración / ejecutar los casos de prueba | 🟩 / ✅ (tests automáticos) |
+| Participar en la integración / ejecutar los casos de prueba | 🟩 / ✅ (ejecutando el programa) |
 | Poder explicar todas las funciones | 🟩 estudiadlo ambos |
 
 ## 9. Fases de trabajo
@@ -158,7 +158,7 @@ Estado verificado ejecutando `python -m unittest -v` (9/9 OK) y una sesión real
 | `factorial_iterativo(5) == 120` | ✅ |
 | `factorial_recursivo(5) == 120` | ✅ |
 
-Todos están en `test_laboratorio.py` (unittest, equivalente a los `assert`). Las funciones funcionan antes de integrarlas: ✅.
+Todos están en `pruebas_individuales.py` (`python pruebas_individuales.py`), junto con más casos de cada función obligatoria. Las funciones funcionan antes de integrarlas: ✅.
 
 **4. Integración** (7 pasos)
 
@@ -170,7 +170,7 @@ Todos están en `test_laboratorio.py` (unittest, equivalente a los `assert`). La
 | 4. Llamar a las funciones | ✅ |
 | 5. Registrar los resultados | ✅ |
 | 6. Añadir el control de errores | ✅ |
-| 7. Probar el programa completo | ✅ `test_menu_e_integracion` |
+| 7. Probar el programa completo | ✅ sesión real del menú; 🟩 capturas de los casos |
 
 **5. Depuración** (proceso a seguir si falla; ya aplicado)
 
@@ -178,9 +178,11 @@ Todos están en `test_laboratorio.py` (unittest, equivalente a los `assert`). La
 |---|---|
 | Leer el mensaje de error / identificar la función afectada / comprobar argumentos y retorno | ✅ (un test falló por un mensaje inconsistente en la validación del rectángulo) |
 | Verificar el caso base de la recursividad | ✅ |
-| Usar llamadas de prueba, corregir y repetir todas las pruebas | ✅ 9/9 OK |
+| Usar llamadas de prueba, corregir y repetir todas las pruebas | ✅ `pruebas_individuales.py` OK |
 
 ## 10. Casos de prueba obligatorios (12)
+
+Los 12 casos se han probado ejecutando el programa y se demuestran con **capturas** (🟩 pendientes de hacer, apartado 5.3 de `MEMORIA.md`).
 
 | Caso | Operación | Entrada | Esperado | Estado |
 |---|---|---|---|---|
@@ -250,5 +252,6 @@ Se accede desde la opción **7. Ampliaciones voluntarias** del menú (submenú 1
 2. 🟩 Hacer y pegar las 2 capturas (menú e historial) en `MEMORIA.md`.
 3. 🟩 Rellenar el reparto de tareas, intercambio y la mejora propuesta por cada uno en `MEMORIA.md`.
 4. ✅ Carpeta renombrada a `laboratorio_matematico/`.
-5. 🟩 Ensayar la explicación inmutable/mutable y recursión.
-6. ✅ Ampliaciones voluntarias: hechas las 9 (pruébalas antes de la presentación).
+5. 🟩 Hacer las capturas de los casos de prueba (apartado 5.3 de `MEMORIA.md`).
+6. 🟩 Ensayar la explicación inmutable/mutable y recursión.
+7. ✅ Ampliaciones voluntarias: hechas las 9 (pruébalas antes de la presentación).

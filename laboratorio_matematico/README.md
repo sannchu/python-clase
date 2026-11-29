@@ -2,7 +2,7 @@
 
 ## Ejecución y pruebas
 
-Ejecuta `python main.py` desde esta carpeta. El menú se repite hasta elegir 6; el historial se conserva durante esa ejecución. Para ejecutar las pruebas automáticas, usa `python -m unittest -v`.
+Ejecuta `python main.py` desde esta carpeta. El menú se repite hasta elegir 6; el historial se conserva durante esa ejecución. Para probar las funciones por separado, usa `python pruebas_individuales.py`.
 
 ## Diseño
 
@@ -31,7 +31,7 @@ Las ampliaciones están en la opción 7 del menú (submenú).
 
 ## Casos de prueba
 
-Los siguientes casos están incluidos en `test_laboratorio.py` y se pueden repetir con el comando anterior.
+Los siguientes casos se prueban ejecutando `python main.py`; los resultados se documentan con capturas en `MEMORIA.md`.
 
 | Operación | Entrada | Resultado esperado |
 |---|---|---|
