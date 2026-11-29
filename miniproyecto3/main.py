@@ -6,7 +6,7 @@ import operaciones
 
 
 def mostrar_menu():
-    #Muestra las opciones del laboratorio matemático.
+    """Muestra las opciones del laboratorio matemático."""
     print("\n======= LABORATORIO MATEMÁTICO =======")
     print("1. Área y perímetro de un rectángulo")
     print("2. Comprobar si un número es par")
@@ -17,20 +17,23 @@ def mostrar_menu():
 
 
 def main():
-    #Ejecuta el menú hasta que el usuario decide salir.
+    """Ejecuta el menú hasta que el usuario decide salir."""
+    # Lista mutable: las funciones de operaciones.py la modifican directamente.
     historial = []
 
     while True:
         mostrar_menu()
         opcion = input("Selecciona una opción: ")
 
+        # Si el usuario escribe texto donde se espera un número, float/int lanzan ValueError.
         try:
             if opcion == "1":
                 # Comprobamos ambas dimensiones antes de calcular.
                 base = float(input("Introduce la base: "))
                 altura = float(input("Introduce la altura: "))
-                if base <= 0 or altura <= 0:
-                    print("Error: la base y la altura deben ser números mayores que cero.")
+                # not (x > 0) también rechaza nan; isfinite rechaza inf.
+                if not (base > 0 and altura > 0) or not math.isfinite(base) or not math.isfinite(altura):
+                    print("Error: la base y la altura deben ser números finitos mayores que cero.")
                     continue
                 area = operaciones.calcular_area_rectangulo(base, altura)
                 perimetro = operaciones.calcular_perimetro_rectangulo(base, altura)
@@ -51,6 +54,7 @@ def main():
                 operaciones.registrar_resultado(historial, descripcion)
 
             elif opcion in ("3", "4"):
+                # Misma entrada para ambos factoriales; solo cambia la función llamada.
                 numero = int(input("Introduce un número entero: "))
                 if numero < 0:
                     print("Error: el factorial no está definido para números negativos.")
