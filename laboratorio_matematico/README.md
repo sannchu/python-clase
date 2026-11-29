@@ -27,7 +27,7 @@ Ejecuta `python main.py` desde esta carpeta. El menú se repite hasta elegir 6; 
 
 Las ampliaciones están en la opción 7 del menú (submenú).
 
-`main()` organiza la interacción y valida los datos. Los factoriales rechazan números negativos; el caso base recursivo es `0! = 1`. Python limita la profundidad de recursión, por lo que el programa informa si el número es demasiado grande para el método recursivo.
+`operaciones.py` valida los datos (base y altura mayores que cero, enteros, factorial no negativo) y lanza `ValueError`; `main.py` pide los datos con funciones pequeñas (`leer_entero`, `leer_decimal`, `opcion_rectangulo`, `opcion_par`, `opcion_factorial`) y captura los errores con `try-except` en `main()`, de modo que cada regla está escrita una sola vez. Los factoriales rechazan números negativos; el caso base recursivo es `0! = 1`. Python limita la profundidad de recursión, por lo que el programa informa si el número es demasiado grande para el método recursivo.
 
 ## Casos de prueba
 

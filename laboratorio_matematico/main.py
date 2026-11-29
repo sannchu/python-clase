@@ -6,6 +6,9 @@
 import math
 import operaciones
 
+# Mensaje común para cualquier dato que no sea un número del tipo pedido.
+MENSAJE_NO_NUMERICO = "debes introducir un valor numérico válido del tipo solicitado."
+
 
 def mostrar_menu() -> None:
     """Muestra las opciones del laboratorio matemático."""
@@ -35,13 +38,69 @@ def mostrar_menu_ampliaciones() -> None:
     print("0. Volver al menú principal")
 
 
-def leer_decimal_finito(mensaje: str) -> float:
-    """Pide un número decimal y lanza ValueError si no es un número finito."""
-    # float() acepta "nan" e "inf"; los rechazamos porque no son medidas válidas.
-    valor = float(input(mensaje))
+def leer_entero(mensaje: str) -> int:
+    """Pide un número entero al usuario y lanza ValueError si escribe otra cosa."""
+    try:
+        return int(input(mensaje))
+    except ValueError:
+        # Cambiamos el mensaje técnico de Python por uno claro para el usuario.
+        raise ValueError(MENSAJE_NO_NUMERICO) from None
+
+
+def leer_decimal(mensaje: str) -> float:
+    """Pide un número decimal finito al usuario y lanza ValueError si no lo es."""
+    try:
+        valor = float(input(mensaje))
+    except ValueError:
+        raise ValueError(MENSAJE_NO_NUMERICO) from None
+    # float() acepta "nan" e "inf"; los rechazamos porque no son números válidos aquí.
     if not math.isfinite(valor):
-        raise ValueError("el valor debe ser finito")
+        raise ValueError(MENSAJE_NO_NUMERICO)
     return valor
+
+
+def opcion_rectangulo(historial: list[str]) -> None:
+    """Opción 1: pide base y altura, muestra área y perímetro y los registra en el historial."""
+    base = leer_decimal("Introduce la base: ")
+    altura = leer_decimal("Introduce la altura: ")
+    # operaciones.py valida que sean mayores que cero y lanza ValueError si no lo son.
+    area = operaciones.calcular_area_rectangulo(base, altura)
+    perimetro = operaciones.calcular_perimetro_rectangulo(base, altura)
+    # Medidas enormes pueden desbordar a inf; lo tratamos como un error más.
+    if not math.isfinite(area) or not math.isfinite(perimetro):
+        raise ValueError("las dimensiones son demasiado grandes para calcular el resultado.")
+    # Resultados decimales con dos cifras (:.2f).
+    print(f"Área: {area:.2f}")
+    print(f"Perímetro: {perimetro:.2f}")
+    descripcion = (f"Rectángulo de base {base:.2f} y altura {altura:.2f}: "
+                   f"área {area:.2f} y perímetro {perimetro:.2f}")
+    operaciones.registrar_resultado(historial, descripcion)
+
+
+def opcion_par(historial: list[str]) -> None:
+    """Opción 2: pide un entero, indica si es par o impar y lo registra en el historial."""
+    numero = leer_entero("Introduce un número entero: ")
+    # es_par() devuelve un bool; lo convertimos en texto para el mensaje.
+    paridad = "par" if operaciones.es_par(numero) else "impar"
+    descripcion = f"El número {numero} es {paridad}."
+    print(descripcion)
+    operaciones.registrar_resultado(historial, descripcion)
+
+
+def opcion_factorial(historial: list[str], recursivo: bool) -> None:
+    """Opciones 3 y 4: calcula el factorial de forma iterativa o recursiva y lo registra."""
+    numero = leer_entero("Introduce un número entero: ")
+    # Misma entrada para ambos métodos; solo cambia la función llamada.
+    # Si el número es negativo, la función lanza ValueError y lo muestra main().
+    if recursivo:
+        resultado = operaciones.factorial_recursivo(numero)
+        metodo = "recursivo"
+    else:
+        resultado = operaciones.factorial_iterativo(numero)
+        metodo = "iterativo"
+    descripcion = f"Factorial {metodo} de {numero}: {resultado}"
+    print(descripcion)
+    operaciones.registrar_resultado(historial, descripcion)
 
 
 def menu_ampliaciones(historial: list[str]) -> None:
@@ -54,30 +113,30 @@ def menu_ampliaciones(historial: list[str]) -> None:
         try:
             # Opción 1: área del círculo (el radio debe ser > 0, lo comprueba operaciones.py).
             if opcion == "1":
-                radio = leer_decimal_finito("Introduce el radio: ")
+                radio = leer_decimal("Introduce el radio: ")
                 area = operaciones.calcular_area_circulo(radio)
                 descripcion = f"Círculo de radio {radio:.2f}: área {area:.2f}"
             # Opción 2: máximo común divisor de dos enteros.
             elif opcion == "2":
-                a = int(input("Introduce el primer entero: "))
-                b = int(input("Introduce el segundo entero: "))
+                a = leer_entero("Introduce el primer entero: ")
+                b = leer_entero("Introduce el segundo entero: ")
                 descripcion = f"MCD de {a} y {b}: {operaciones.maximo_comun_divisor(a, b)}"
             # Opción 3: potencia calculada con recursividad (exponente entero >= 0).
             elif opcion == "3":
-                base = leer_decimal_finito("Introduce la base: ")
-                exponente = int(input("Introduce el exponente entero (0 o mayor): "))
+                base = leer_decimal("Introduce la base: ")
+                exponente = leer_entero("Introduce el exponente entero (0 o mayor): ")
                 resultado = operaciones.potencia_recursiva(base, exponente)
                 descripcion = f"Potencia recursiva: {base:.2f} elevado a {exponente} = {resultado:.2f}"
             # Opciones 4 y 5: conversión de temperaturas en los dos sentidos.
             elif opcion == "4":
-                celsius = leer_decimal_finito("Introduce los grados Celsius: ")
+                celsius = leer_decimal("Introduce los grados Celsius: ")
                 descripcion = f"{celsius:.2f} °C = {operaciones.celsius_a_fahrenheit(celsius):.2f} °F"
             elif opcion == "5":
-                fahrenheit = leer_decimal_finito("Introduce los grados Fahrenheit: ")
+                fahrenheit = leer_decimal("Introduce los grados Fahrenheit: ")
                 descripcion = f"{fahrenheit:.2f} °F = {operaciones.fahrenheit_a_celsius(fahrenheit):.2f} °C"
             # Opción 6: comprobar si un número es primo.
             elif opcion == "6":
-                numero = int(input("Introduce un número entero: "))
+                numero = leer_entero("Introduce un número entero: ")
                 veredicto = "es primo" if operaciones.es_primo(numero) else "no es primo"
                 descripcion = f"El número {numero} {veredicto}."
             # Opciones 7 y 8: borrar o guardar el historial; no añaden nada al historial, por eso hacen continue.
@@ -92,10 +151,7 @@ def menu_ampliaciones(historial: list[str]) -> None:
                 continue
             # Opción 9: comprueba que el factorial iterativo y el recursivo dan lo mismo.
             elif opcion == "9":
-                numero = int(input("Introduce un número entero: "))
-                if numero < 0:
-                    print("Error: el factorial no está definido para números negativos.")
-                    continue
+                numero = leer_entero("Introduce un número entero: ")
                 coinciden = operaciones.comparar_factoriales(numero)
                 descripcion = (f"Comparación de factoriales de {numero}: "
                                f"{'ambos métodos coinciden' if coinciden else 'los métodos NO coinciden'}")
@@ -110,7 +166,7 @@ def menu_ampliaciones(historial: list[str]) -> None:
             operaciones.registrar_resultado(historial, descripcion)
         # Errores controlados: dato no válido, recursión excesiva y fallo al escribir el archivo.
         except ValueError as error:
-            print(f"Error: valor no válido ({error}).")
+            print(f"Error: {error}")
         except RecursionError:
             print("Error: el número es demasiado grande para el cálculo recursivo.")
         except OSError as error:
@@ -123,59 +179,21 @@ def main() -> None:
     historial = []
 
     # Bucle principal: se repite el menú hasta que el usuario elige la opción 6.
-
     while True:
         mostrar_menu()
         opcion = input("Selecciona una opción: ")
 
-        # Si el usuario escribe texto donde se espera un número, float/int lanzan ValueError.
+        # Cualquier ValueError (texto no numérico o dato fuera de rango) llega aquí desde las funciones.
         try:
+            # Opciones 1-4: cada una tiene su función, que pide los datos y llama a operaciones.
             if opcion == "1":
-                # Opción 1: rectángulo. Pedimos los datos y comprobamos ambas dimensiones antes de calcular.
-                base = float(input("Introduce la base: "))
-                altura = float(input("Introduce la altura: "))
-                # not (x > 0) también rechaza nan; isfinite rechaza inf.
-                if not (base > 0 and altura > 0) or not math.isfinite(base) or not math.isfinite(altura):
-                    print("Error: la base y la altura deben ser números finitos mayores que cero.")
-                    continue
-                # Llamadas a las funciones del módulo operaciones (argumentos posicionales).
-                area = operaciones.calcular_area_rectangulo(base, altura)
-                perimetro = operaciones.calcular_perimetro_rectangulo(base, altura)
-                # Si las medidas son enormes el resultado puede desbordar a inf; lo avisamos.
-                if not math.isfinite(area) or not math.isfinite(perimetro):
-                    print("Error: las dimensiones son demasiado grandes para calcular el resultado.")
-                    continue
-                # Resultados decimales con dos cifras (:.2f) y registro en el historial.
-                print(f"Área: {area:.2f}")
-                print(f"Perímetro: {perimetro:.2f}")
-                descripcion = (f"Rectángulo de base {base:.2f} y altura {altura:.2f}: "
-                               f"área {area:.2f} y perímetro {perimetro:.2f}")
-                operaciones.registrar_resultado(historial, descripcion)
-
-            # Opción 2: par o impar. es_par() devuelve un bool.
+                opcion_rectangulo(historial)
             elif opcion == "2":
-                numero = int(input("Introduce un número entero: "))
-                paridad = "par" if operaciones.es_par(numero) else "impar"
-                descripcion = f"El número {numero} es {paridad}."
-                print(descripcion)
-                operaciones.registrar_resultado(historial, descripcion)
-
-            elif opcion in ("3", "4"):
-                # Misma entrada para ambos factoriales; solo cambia la función llamada.
-                numero = int(input("Introduce un número entero: "))
-                if numero < 0:
-                    print("Error: el factorial no está definido para números negativos.")
-                    continue
-                if opcion == "3":
-                    resultado = operaciones.factorial_iterativo(numero)
-                    metodo = "iterativo"
-                else:
-                    resultado = operaciones.factorial_recursivo(numero)
-                    metodo = "recursivo"
-                descripcion = f"Factorial {metodo} de {numero}: {resultado}"
-                print(descripcion)
-                operaciones.registrar_resultado(historial, descripcion)
-
+                opcion_par(historial)
+            elif opcion == "3":
+                opcion_factorial(historial, recursivo=False)
+            elif opcion == "4":
+                opcion_factorial(historial, recursivo=True)
             # Opción 5: muestra la lista del historial (o avisa de que está vacía).
             elif opcion == "5":
                 operaciones.mostrar_historial(historial)
@@ -190,9 +208,8 @@ def main() -> None:
             # Cualquier otra entrada no es una opción del menú.
             else:
                 print("Opción no válida. Selecciona una opción del 1 al 7.")
-        # int()/float() lanzan ValueError si el usuario escribe texto en vez de un número.
-        except ValueError:
-            print("Error: debes introducir un valor numérico válido del tipo solicitado.")
+        except ValueError as error:
+            print(f"Error: {error}")
         # Python limita la profundidad de recursión: un factorial recursivo enorme la supera.
         except RecursionError:
             print("Error: el número es demasiado grande para calcular el factorial recursivo.")

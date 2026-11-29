@@ -67,7 +67,7 @@ Estado verificado ejecutando `python pruebas_individuales.py` (OK) y una sesión
 | Situación | Estado | Mensaje actual |
 |---|---|---|
 | Texto donde se espera un número | ✅ | `Error: debes introducir un valor numérico válido del tipo solicitado.` |
-| Base o altura ≤ 0 | ✅ | `Error: la base y la altura deben ser números finitos mayores que cero.` |
+| Base o altura ≤ 0 | ✅ | `Error: la base y la altura deben ser mayores que cero.` |
 | Factorial de número negativo | ✅ | `Error: el factorial no está definido para números negativos.` |
 | Opción inexistente | ✅ | `Opción no válida. Selecciona una opción del 1 al 7.` (el enunciado dice «1 al 6»; ahora hay opción 7) |
 | Historial vacío | ✅ | `El historial está vacío.` |

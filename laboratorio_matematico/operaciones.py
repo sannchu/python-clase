@@ -5,20 +5,34 @@
 import math
 
 
+def _validar_dimensiones(base: float, altura: float) -> None:
+    """Comprueba que base y altura son números finitos mayores que cero; si no, lanza ValueError."""
+    # Se comprueba primero que sean finitos porque nan no se puede comparar con 0.
+    if not (math.isfinite(base) and math.isfinite(altura)):
+        raise ValueError("la base y la altura deben ser números finitos.")
+    if base <= 0 or altura <= 0:
+        raise ValueError("la base y la altura deben ser mayores que cero.")
+
+
 def calcular_area_rectangulo(base: float, altura: float) -> float:
-    """Devuelve el área del rectángulo."""
+    """Devuelve el área del rectángulo. Lanza ValueError si base o altura no son válidas."""
+    _validar_dimensiones(base, altura)
     # Fórmula: área = base × altura.
     return base * altura
 
 
 def calcular_perimetro_rectangulo(base: float, altura: float) -> float:
-    """Devuelve el perímetro del rectángulo."""
+    """Devuelve el perímetro del rectángulo. Lanza ValueError si base o altura no son válidas."""
+    _validar_dimensiones(base, altura)
     # Fórmula: perímetro = 2 × (base + altura).
     return 2 * (base + altura)
 
 
 def es_par(numero: int) -> bool:
-    """Devuelve True si el entero es par y False si es impar."""
+    """Devuelve True si el entero es par y False si es impar. Lanza ValueError si no es un entero."""
+    # Un decimal como 7.5 no es ni par ni impar.
+    if not isinstance(numero, int):
+        raise ValueError("el número debe ser un entero.")
     # Es par si el resto de dividir entre 2 es 0; la comparación ya devuelve un bool.
     return numero % 2 == 0
 
@@ -26,7 +40,7 @@ def es_par(numero: int) -> bool:
 def factorial_iterativo(numero: int) -> int:
     """Devuelve el factorial de un entero no negativo usando un bucle."""
     if numero < 0:
-        raise ValueError("El factorial no está definido para números negativos.")
+        raise ValueError("el factorial no está definido para números negativos.")
     # Acumulador que parte de 1 (así 0! = 1, porque el bucle no llega a ejecutarse).
     resultado = 1
     # Multiplicamos 1 × 2 × 3 × ... × numero.
@@ -38,7 +52,7 @@ def factorial_iterativo(numero: int) -> int:
 def factorial_recursivo(numero: int) -> int:
     """Devuelve el factorial de un entero no negativo mediante recursividad."""
     if numero < 0:
-        raise ValueError("El factorial no está definido para números negativos.")
+        raise ValueError("el factorial no está definido para números negativos.")
     # Caso base: 0! = 1. Sin él la recursión no terminaría nunca.
     if numero == 0:
         return 1

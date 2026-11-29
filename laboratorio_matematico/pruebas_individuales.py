@@ -1,6 +1,8 @@
 # Proyecto: Laboratorio matemático modular
 # Autores: Paulo Gomez y Alejandro Sanz
-"""Fase 3 del enunciado: pruebas individuales de las funciones obligatorias con assert.
+"""Fase 3 del enunciado: pruebas individuales de las funciones con assert (sin ejecutar el menú).
+
+Los casos de prueba obligatorios de la tabla del enunciado se prueban a mano con python main.py.
 
 Ejecutar con:  python pruebas_individuales.py
 Si todo es correcto imprime el mensaje final; si alguna prueba falla, Python
@@ -64,7 +66,11 @@ assert factorial_recursivo(5) == 120
 assert factorial_recursivo(10) == 3628800
 
 # Los dos factoriales deben dar el mismo resultado para la misma entrada
+assert factorial_iterativo(0) == factorial_recursivo(0)
+assert factorial_iterativo(1) == factorial_recursivo(1)
+assert factorial_iterativo(5) == factorial_recursivo(5)
 assert factorial_iterativo(7) == factorial_recursivo(7)
+assert factorial_iterativo(10) == factorial_recursivo(10)
 
 # registrar_resultado: modifica la lista recibida y no devuelve nada
 historial = []
@@ -94,6 +100,53 @@ assert resultado_menu is None
 assert "======= LABORATORIO MATEMÁTICO =======" in salida.getvalue()
 assert "1. Área y perímetro de un rectángulo" in salida.getvalue()
 assert "6. Salir" in salida.getvalue()
+
+# ------------------ Datos incorrectos en las funciones obligatorias ------------------
+
+
+def lanza_value_error(funcion, *argumentos):
+    """Devuelve True si la función lanza ValueError con esos argumentos y False si no lo hace."""
+    try:
+        funcion(*argumentos)
+    except ValueError:
+        return True
+    return False
+
+
+# El factorial solo está definido para enteros mayores o iguales que cero
+assert lanza_value_error(factorial_iterativo, -1) is True
+assert lanza_value_error(factorial_iterativo, -3) is True
+assert lanza_value_error(factorial_iterativo, -100) is True
+assert lanza_value_error(factorial_iterativo, 0) is False   # 0 sí es válido
+assert lanza_value_error(factorial_recursivo, -1) is True
+assert lanza_value_error(factorial_recursivo, -3) is True
+assert lanza_value_error(factorial_recursivo, -100) is True
+assert lanza_value_error(factorial_recursivo, 0) is False   # 0 sí es válido
+print("Datos incorrectos - factorial de negativos (-1, -3, -100)")
+
+# es_par con negativos y cero no falla: los negativos también pueden ser pares o impares
+assert es_par(-2) is True
+assert es_par(-1) is False
+print("Datos incorrectos - es_par con negativos (-2, -1)")
+
+# Rectángulo: base y altura deben ser números finitos mayores que cero (valida operaciones.py)
+for funcion in (calcular_area_rectangulo, calcular_perimetro_rectangulo):
+    assert lanza_value_error(funcion, 0, 3) is True
+    assert lanza_value_error(funcion, 3, 0) is True
+    assert lanza_value_error(funcion, -5, 3) is True
+    assert lanza_value_error(funcion, 5, -3) is True
+    assert lanza_value_error(funcion, 0, 0) is True
+    assert lanza_value_error(funcion, float("nan"), 3) is True
+    assert lanza_value_error(funcion, 5, float("inf")) is True
+    assert lanza_value_error(funcion, 5, 3) is False        # datos válidos: no hay error
+    assert lanza_value_error(funcion, 0.5, 0.25) is False   # decimales positivos: válidos
+print("Datos incorrectos - área y perímetro con 0, negativos, nan e inf")
+
+# es_par solo acepta enteros: un decimal o un texto no es par ni impar
+assert lanza_value_error(es_par, 7.5) is True
+assert lanza_value_error(es_par, "8") is True
+assert lanza_value_error(es_par, 8) is False
+print("Datos incorrectos - es_par con 7.5 o con un texto")
 
 # ------------------ Ampliaciones voluntarias del enunciado ------------------
 
@@ -147,5 +200,14 @@ assert contenido == "1. Factorial iterativo de 5: 120\n2. El número 7 es impar.
 assert comparar_factoriales(0) is True
 assert comparar_factoriales(5) is True
 assert comparar_factoriales(10) is True
+
+# Datos incorrectos en las ampliaciones
+assert lanza_value_error(calcular_area_circulo, 0) is True
+assert lanza_value_error(calcular_area_circulo, -2) is True
+assert lanza_value_error(potencia_recursiva, 2, -1) is True
+assert lanza_value_error(maximo_comun_divisor, 0, 0) is True
+assert lanza_value_error(calcular_area_circulo, 1) is False
+assert lanza_value_error(potencia_recursiva, 2, 0) is False
+print("Datos incorrectos - ampliaciones (radio 0 o negativo, exponente negativo, MCD de 0 y 0)")
 
 print("Todas las pruebas individuales han pasado correctamente.")

@@ -48,7 +48,7 @@ Resultados obtenidos ejecutando el programa (`python main.py`); las funciones se
 |---|---|---|---|---|---|
 | 1 | Área | base 5, altura 3 | 15 | `Área: 15.00` | ✅ |
 | 2 | Perímetro | base 5, altura 3 | 16 | `Perímetro: 16.00` | ✅ |
-| 3 | Rectángulo | base 0, altura 3 | Mensaje de error | `Error: la base y la altura deben ser números finitos mayores que cero.` | ✅ |
+| 3 | Rectángulo | base 0, altura 3 | Mensaje de error | `Error: la base y la altura deben ser mayores que cero.` | ✅ |
 | 4 | Par o impar | 8 | Par | `El número 8 es par.` | ✅ |
 | 5 | Par o impar | 7 | Impar | `El número 7 es impar.` | ✅ |
 | 6 | Factorial iterativo | 0 | 1 | `Factorial iterativo de 0: 1` | ✅ |
