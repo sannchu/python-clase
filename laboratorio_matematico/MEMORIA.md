@@ -1,7 +1,7 @@
 # Memoria — Laboratorio matemático modular
 
 **Módulo:** Programación · 2º CFGS DAW
-**Autores:** 🟩 **[NOMBRE ALUMNO 1]** y 🟩 **[NOMBRE ALUMNO 2]**
+**Autores:** Paulo Gomez y Alejandro Sanz
 **Fecha de entrega:** 🟩 **[FECHA]**
 
 > Leyenda: 🟩 = campo que debéis rellenar vosotros.
@@ -42,7 +42,7 @@ Ejecución: `python main.py` desde la carpeta del proyecto. Pruebas: `python -m 
 
 ## 4. Casos de prueba y resultados
 
-Resultados obtenidos ejecutando el programa (`python main.py`) y `python -m unittest -v` (5 pruebas, todas OK).
+Resultados obtenidos ejecutando el programa (`python main.py`) y `python -m unittest -v` (9 pruebas, todas OK).
 
 | Caso | Operación | Entrada | Resultado esperado | Resultado obtenido | OK |
 |---|---|---|---|---|---|
@@ -57,7 +57,7 @@ Resultados obtenidos ejecutando el programa (`python main.py`) y `python -m unit
 | 9 | Factorial | −3 | Mensaje de error | `Error: el factorial no está definido para números negativos.` | ✅ |
 | 10 | Entrada numérica | `cinco` | Control de `ValueError` | `Error: debes introducir un valor numérico válido del tipo solicitado.` | ✅ |
 | 11 | Historial | sin operaciones | Historial vacío | `El historial está vacío.` | ✅ |
-| 12 | Menú | opción 9 | Opción no válida | `Opción no válida. Selecciona una opción del 1 al 6.` | ✅ |
+| 12 | Menú | opción 9 | Opción no válida | `Opción no válida. Selecciona una opción del 1 al 7.` | ✅ |
 | 13 | Iterativo vs. recursivo | 0, 1, 5, 10 | Mismo resultado | Coinciden (`test_factoriales`) | ✅ |
 
 ## 5. Capturas
@@ -90,7 +90,20 @@ Resultados obtenidos ejecutando el programa (`python main.py`) y `python -m unit
 
 ## 7. Ampliaciones voluntarias
 
-🟩 [Indicar cuáles habéis hecho, o "Ninguna".]
+Se han realizado **todas**; se acceden desde la opción 7 del menú.
+
+| Ampliación | Función | Opción del submenú |
+|---|---|---|
+| Área de un círculo | `calcular_area_circulo(radio)` | 1 |
+| Máximo común divisor | `maximo_comun_divisor(a, b)` | 2 |
+| Potencia recursiva | `potencia_recursiva(base, exponente)` | 3 |
+| Celsius a Fahrenheit | `celsius_a_fahrenheit(celsius)` | 4 |
+| Fahrenheit a Celsius | `fahrenheit_a_celsius(fahrenheit)` | 5 |
+| Números primos | `es_primo(numero)` | 6 |
+| Borrar el historial | `borrar_historial(historial)` | 7 |
+| Guardar el historial en archivo | `guardar_historial(historial, ruta)` | 8 |
+| Comparar iterativo y recursivo | `comparar_factoriales(numero)` | 9 |
+| Anotaciones de tipo | en todas las funciones | — |
 
 ## 8. Conclusiones
 

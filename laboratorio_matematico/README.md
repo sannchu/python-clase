@@ -16,6 +16,16 @@ Ejecuta `python main.py` desde esta carpeta. El menú se repite hasta elegir 6; 
 | factorial_recursivo | entero no negativo | Devuelve el factorial mediante llamadas a sí misma. |
 | registrar_resultado | historial, descripcion | No devuelve resultado; añade la descripción a la lista. |
 | mostrar_historial | historial | No devuelve resultado; muestra la lista o avisa de que está vacía. |
+| calcular_area_circulo | radio | Ampliación: devuelve π·r². |
+| maximo_comun_divisor | a, b | Ampliación: MCD con Euclides. |
+| potencia_recursiva | base, exponente | Ampliación: potencia por recursividad. |
+| celsius_a_fahrenheit / fahrenheit_a_celsius | grados | Ampliación: conversión de temperatura. |
+| es_primo | numero entero | Ampliación: devuelve un booleano. |
+| borrar_historial | historial | Ampliación: vacía la lista recibida. |
+| guardar_historial | historial, ruta | Ampliación: escribe el historial en un archivo. |
+| comparar_factoriales | numero entero | Ampliación: True si iterativo y recursivo coinciden. |
+
+Las ampliaciones están en la opción 7 del menú (submenú).
 
 `main()` organiza la interacción y valida los datos. Los factoriales rechazan números negativos; el caso base recursivo es `0! = 1`. Python limita la profundidad de recursión, por lo que el programa informa si el número es demasiado grande para el método recursivo.
 
@@ -46,6 +56,6 @@ Los enteros son inmutables: si una función hace `numero += 1`, crea y asigna ot
 
 ## Entrega y trabajo en pareja
 
-- Sustituid el texto de autores en ambos archivos por vuestros nombres.
+- Autores: Paulo Gomez y Alejandro Sanz (cabecera de `main.py` y `operaciones.py`).
 - Añadid aquí el reparto real de tareas, las revisiones y mejoras que haya hecho cada integrante; ambos debéis poder explicar todo el programa.
 - Ejecutad el programa y tomad una captura del menú y otra del historial con resultados para adjuntarlas a la entrega.
