@@ -86,12 +86,19 @@ Resultados obtenidos ejecutando el programa (`python main.py`); las funciones se
 | Intercambio de partes y revisión cruzada | 🟩 [describir] | 🟩 |
 | Integración y ejecución de los casos de prueba | Paulo Gomez y Alejandro Sanz | Paulo Gomez y Alejandro Sanz |
 
-### Mejora propuesta por cada integrante
+### Mejoras propuestas por cada integrante
 
-- 🟩 **Paulo Gomez** propone/realiza: [describir una mejora sobre el código del compañero].
-- 🟩 **Alejandro Sanz** propone/realiza: [describir una mejora sobre el código del compañero].
+**Paulo Gomez propone sobre el código de Alejandro Sanz** (factorial recursivo, historial, menú y excepciones):
 
-*(Mejora ya incorporada durante la revisión: el test de integración detectó un mensaje de error inconsistente en la validación del rectángulo; se unificó el mensaje, se rechazan `nan`/`inf` y se convirtieron los comentarios de `mostrar_menu` y `main` en docstrings.)*
+1. Crear funciones auxiliares para pedir datos (por ejemplo `leer_entero(mensaje)` y `leer_decimal(mensaje)`), porque ahora `main()` repite `int(input(...))` y `float(input(...))` en varias opciones. Así habría menos código repetido y el control de errores estaría en un solo sitio.
+2. Avisar con un mensaje claro del límite del factorial recursivo. Python limita la profundidad de recursión (alrededor de 1000 llamadas), y ahora el aviso solo aparece cuando el programa ya ha fallado con `RecursionError`. Se podría comprobar el tamaño del número antes de llamar a la función.
+
+**Alejandro Sanz propone sobre el código de Paulo Gomez** (área, perímetro, `es_par` y factorial iterativo):
+
+1. Validar dentro de `calcular_area_rectangulo` y `calcular_perimetro_rectangulo` que base y altura sean mayores que cero (lanzando `ValueError`), en lugar de comprobarlo solo en `main()`. Así las funciones serían seguras al reutilizarlas desde otro programa, que es el objetivo de dividir el código en funciones.
+2. Hacer que `es_par` compruebe que recibe un entero. Ahora `es_par(7.5)` devuelve `False` y parecería «impar», aunque 7.5 no es un número entero. Con la comprobación lanzaría un error claro.
+
+🟩 **Marcad cuáles de las cuatro habéis implementado de verdad** (o dejadlas como «propuestas») y quitad las que no queráis. El profesor puede preguntar por ellas en la presentación.
 
 ## 7. Ampliaciones voluntarias
 
